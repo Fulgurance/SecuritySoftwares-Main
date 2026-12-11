@@ -280,8 +280,6 @@ class Target < ISM::Software
             end
         end
 
-        runChownCommand("root:root /etc/login.defs")
-        runChmodCommand("0644 /etc/login.defs")
     end
 
 end

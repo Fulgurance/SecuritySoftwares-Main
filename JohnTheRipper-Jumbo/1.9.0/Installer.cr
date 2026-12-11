@@ -50,15 +50,14 @@ class Target < ISM::Software
         moveFile("#{mainWorkDirectoryPath}/run/john","#{builtSoftwareDirectoryPath}/usr/bin/john")
         moveFile("#{mainWorkDirectoryPath}/run/mailer","#{builtSoftwareDirectoryPath}/usr/bin/john-mailer")
 
-        directoryContent("#{builtSoftwareDirectoryPath}/usr/share/john/*").each do |file|
+        directoryContent("#{builtSoftwareDirectoryPath}/usr/share/john").each do |file|
             fileName = file.lchop(file[0..file.rindex("/")])
 
             if !File.symlink?(file) && !File.directory?(file)
                 if (file[-3..-1] == ".py") || (file[-3..-1] == ".pl")
 
-                    runChmodCommand("+x #{file}")
-                    makeLink(   target: "../share/#{fileName}",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/#{fileName}",
+                    makeLink(   target: "../share/john/#{fileName}",
+                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/#{fileName}",
                         type:   :symbolicLink)
 
                 end
