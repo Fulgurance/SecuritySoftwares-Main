@@ -1,0 +1,18 @@
+ID
+    Emacs
+AUTHOR
+    NIIBE Yutaka <gniibe@fsij.org>
+DATE
+    2023-07-17
+TITLE
+    gpg: Report BEGIN_* status before examining the input.
+DESCRIPTION
+    Makes gnupg compatible with emacs
+UPSTREAMSTATUS
+    Accepted
+CHECKSUM
+    c9f72f6878595f4eaf2840ca8af60b458bfcd370e6c3f6e74b2084a3b362ef05e7c7df2362bd2fcd1d6b7230928ae0a0abd167cb353005d3641c5726a35e7fb3
+ORDER
+    10
+STRIPLEVEL
+    1

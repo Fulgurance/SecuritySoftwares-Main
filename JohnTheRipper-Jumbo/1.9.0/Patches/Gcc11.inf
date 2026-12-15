@@ -1,0 +1,18 @@
+ID
+    Gcc11
+AUTHOR
+    Ferry Huberts <ferry.huberts@pelagic.nl>
+DATE
+    2021-03-09
+TITLE
+    Fix alignment compile errors on GCC 11
+DESCRIPTION
+    Changes src/blake2.h.
+UPSTREAMSTATUS
+    Unknown
+CHECKSUM
+    f37da9ff79b6e3393033afe60063686c315a13e8f59a463b8f89bb0b53a7f991edff5f29be7a27161df8d40c9db1e95c20dbd69e1046f9902cfd161a25abaca7
+ORDER
+    10
+STRIPLEVEL
+    1
