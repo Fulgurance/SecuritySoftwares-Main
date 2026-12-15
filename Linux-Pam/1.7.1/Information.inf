@@ -24,26 +24,23 @@ OPTIONS
 
     name: BerkeleyDb
     description: Enable berkeleydb support
-    active: false
     dependencies:
         @DatabaseLibraries-Main:BerkeleyDb>=5.3.28
     kernelDependencies:
 
     name: Libnsl
     description: Enable libnsl support
-    active: false
     dependencies:
         @NetworkingLibraries-Main:Libnsl>=2.0.0
     kernelDependencies:
 
     name: Libtirpc
     description: Enable libtirpc support
-    active: false
     dependencies:
         @NetworkingLibraries-Main:Libtirpc>=1.3.3
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
     @SecurityLibraries-Main:Libpwquality

@@ -16,11 +16,10 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Nss
     description: Enable nss support
-    active: false
     dependencies:
         @SecurityLibraries-Main:Nss>=3.92.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

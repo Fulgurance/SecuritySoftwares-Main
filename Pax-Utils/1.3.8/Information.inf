@@ -16,18 +16,16 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Libcap
     description: Enable licap support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libcap>=2.69.0
     kernelDependencies:
 
     name: Libseccomp
     description: Enable libseccomp support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libseccomp>=2.5.4
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

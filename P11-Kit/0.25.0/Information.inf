@@ -23,25 +23,22 @@ OPTIONS
 
     name: Make-Ca
     description: Enable make-ca support
-    active: false
     dependencies:
         @SecuritySoftwares-Main:Make-Ca>=1.12.0
     kernelDependencies:
 
     name: Libxslt
     description: Enable libxslt support
-    active: false
     dependencies:
         @BaseLibraries-Main:Libxslt>=1.1.38
     kernelDependencies:
 
     name: Nss
     description: Enable nss support
-    active: false
     dependencies:
         @SecuritySoftwares-Main:Nss>=3.92.0
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES

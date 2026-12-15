@@ -21,18 +21,16 @@ KERNELDEPENDENCIES
 OPTIONS
     name: Cracklib
     description: Enable cracklib support to enforce passwords
-    active: false
     dependencies:
         @SecurityLibraries-Main:Cracklib>=2.9.11
     kernelDependencies:
 
     name: Linux-Pam
     description: Enable linux-pam support
-    active: false
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
     kernelDependencies:
 
 UNIQUEDEPENDENCIES
-UNIQUEOPTIONS
+OPTIONGROUPS
 ALLOWCODEPENDENCIES
