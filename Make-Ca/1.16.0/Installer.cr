@@ -1,21 +1,44 @@
 class Target < ISM::Software
 
-    def download
-        super
-
-        downloadMakeCaData( link:       "https://raw.githubusercontent.com/mozilla/nss/8c60e757c30b1b239bae46532b4f6d4ebb1e1cad/lib/ckfw/builtins/certdata.txt",
-                            checksum:   "7882e470770ab063dcefe30758fe2d266d9be9fa239fd8f8f4bf501a4d750c78d7a66f058f9c1125f98e2da762a2052e2c17ba7c737d58d34d622bbff1dd38cf")
-    end
-
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        stage = File.expand_path("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}")
+        additions = "#{workDirectoryPath}/Make-Ca-#{version}-Additions"
+
+        makeSource( arguments:  "DESTDIR=#{stage} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/ssl/local")
+        makeDirectory("#{stage}/etc/ssl/local")
 
-        runMakeCaCommand(nss: option("Nss"))
+        fileReplaceText(    path:   "#{additions}/pkcs11/modules/p11-kit-trust.module",
+                            text:   "@STAGE@",
+                            newText: stage)
+
+        arguments = ["-D", stage, "-C", "#{additions}/certdata.txt"]
+
+        requiredFiles = ["etc/ssl/certdata.txt",
+                         "etc/pki/anchors.md5sums",
+                         "etc/pki/tls/certs/ca-bundle.crt",
+                         "etc/pki/tls/java/cacerts"]
+
+        if !Ism.targetSystemInformation.handleChroot && Ism.settings.rootPath != "/"
+            arguments << "-l" << "#{Ism.settings.rootPath}/etc/ssl/local"
+        end
+
+        if option("Nss")
+            arguments << "-n"
+            requiredFiles << "etc/pki/nssdb/cert9.db" << "etc/pki/nssdb/key4.db" << "etc/pki/nssdb/pkcs11.txt"
+        end
+
+        runMakeCaCommand(   executable:     "#{stage}/usr/sbin/make-ca",
+                            arguments:      arguments,
+                            configuration:  additions,
+                            requiredFiles:  requiredFiles)
+
+        fileReplaceText(    path:       "#{stage}/etc/pki/anchors.md5sums",
+                            text:       "  #{stage}/",
+                            newText:    "  /")
     end
 
 end
