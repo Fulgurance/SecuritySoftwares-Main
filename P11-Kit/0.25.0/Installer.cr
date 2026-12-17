@@ -6,10 +6,8 @@ class Target < ISM::Software
         super
 
         data = <<-CODE
-        # Copy existing anchor modifications to /etc/ssl/local
         /usr/libexec/make-ca/copy-trust-modifications
 
-        # Update trust stores
         /usr/sbin/make-ca -r
         CODE
         fileAppendData("#{mainWorkDirectoryPath}trust/trust-extract-compat",data)
