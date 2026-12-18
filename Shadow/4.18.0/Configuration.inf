@@ -1,0 +1,53 @@
+FILES
+    path: /etc/login.defs
+    description: Login defaults
+    format: directive
+    entries:
+        keyword: PASS_MAX_DAYS
+        description: Maximum password age in days
+        type: integer
+        minimum: -1
+
+        keyword: PASS_MIN_DAYS
+        description: Minimum password age in days
+        type: integer
+        minimum: -1
+
+        keyword: PASS_WARN_AGE
+        description: Days of notice before password expiry
+        type: integer
+        minimum: -1
+
+        keyword: LOGIN_RETRIES
+        description: Maximum login attempts
+        type: integer
+        minimum: 1
+
+        keyword: LOGIN_TIMEOUT
+        description: Login timeout in seconds
+        type: integer
+        minimum: 0
+
+    path: /etc/default/useradd
+    description: New user defaults
+    format: keyvalue
+    entries:
+        keyword: GROUP
+        description: Default primary group identifier
+        type: integer
+        minimum: 0
+
+        keyword: CREATE_MAIL_SPOOL
+        description: Create a mailbox for new users
+        type: boolean
+        default: no
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: HOME
+        description: Base directory for new homes
+        type: directory
+
+        keyword: SHELL
+        description: Default login shell
+        type: path

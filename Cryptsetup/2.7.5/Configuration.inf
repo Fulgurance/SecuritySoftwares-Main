@@ -1,0 +1,14 @@
+FILES
+    path: /etc/conf.d/dmcrypt
+    description: Encrypted volume service
+    format: assignment
+    entries:
+        keyword: dmcrypt_key_timeout
+        description: Key timeout in seconds
+        type: integer
+        minimum: 0
+
+        keyword: dmcrypt_retries
+        description: Number of key attempts
+        type: integer
+        minimum: 1
