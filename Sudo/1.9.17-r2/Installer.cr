@@ -50,14 +50,6 @@ class Target < ISM::Software
         CODE
         fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/jdk",jdkData)
 
-        qtData = <<-CODE
-        Defaults env_keep += QT5DIR
-        Defaults env_keep += QT6DIR
-        Defaults env_keep += QT_PLUGIN_PATH
-        Defaults env_keep += QML2_IMPORT_PATH
-        CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/qt",qtData)
-
         makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d")
 
         kdeData = <<-CODE
