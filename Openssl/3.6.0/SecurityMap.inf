@@ -90,3 +90,23 @@ DESCRIPTORS
     acl:
     selinux:
         label: policy
+
+    target:       /etc/ssl/misc/CA.pl
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy
+
+    target:       /etc/ssl/misc/tsget.pl
+    type:         file
+    user:         root
+    group:        root
+    mode:         0755
+    capabilities:
+    acl:
+    selinux:
+        label: policy

@@ -6,11 +6,11 @@ class Target < ISM::Software
         super
 
         data = <<-CODE
-        /usr/libexec/make-ca/copy-trust-modifications
-
+        #!/bin/sh
+        /usr/libexec/make-ca/copy-trust-modifications &&
         /usr/sbin/make-ca -r
         CODE
-        fileAppendData("#{mainWorkDirectoryPath}trust/trust-extract-compat",data)
+        fileWriteData("#{mainWorkDirectoryPath}/trust/trust-extract-compat",data)
     end
 
     def configure
