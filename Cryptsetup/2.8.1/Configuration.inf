@@ -12,3 +12,8 @@ FILES
         description: Number of key attempts
         type: integer
         minimum: 1
+
+        keyword: dmcrypt_max_timeout
+        description: Maximum waiting time in seconds
+        type: integer
+        minimum: 0

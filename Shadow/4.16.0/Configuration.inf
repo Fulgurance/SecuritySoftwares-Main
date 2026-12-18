@@ -28,6 +28,99 @@ FILES
         type: integer
         minimum: 0
 
+        keyword: UID_MIN
+        description: Uid min
+        type: integer
+        minimum: 0
+
+        keyword: UID_MAX
+        description: Uid max
+        type: integer
+        minimum: 0
+
+        keyword: GID_MIN
+        description: Gid min
+        type: integer
+        minimum: 0
+
+        keyword: GID_MAX
+        description: Gid max
+        type: integer
+        minimum: 0
+
+        keyword: FAIL_DELAY
+        description: Fail delay
+        type: integer
+        minimum: 0
+
+        keyword: DEFAULT_HOME
+        description: Default home
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: USERGROUPS_ENAB
+        description: Usergroups enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: LOG_OK_LOGINS
+        description: Log ok logins
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: LOG_UNKFAIL_ENAB
+        description: Log unkfail enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: SYSLOG_SU_ENAB
+        description: Syslog su enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: SYSLOG_SG_ENAB
+        description: Syslog sg enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: LASTLOG_ENAB
+        description: Lastlog enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: FAILLOG_ENAB
+        description: Faillog enab
+        type: boolean
+        enabledValue: yes
+        disabledValue: no
+
+        keyword: MAIL_FILE
+        description: Mail file
+        type: string
+
+        keyword: TTYGROUP
+        description: Ttygroup
+        type: string
+
+        keyword: HUSHLOGIN_FILE
+        description: Hushlogin file
+        type: string
+
+        keyword: SU_NAME
+        description: Su name
+        type: string
+
+        keyword: CHFN_RESTRICT
+        description: Chfn restrict
+        type: string
+
     path: /etc/default/useradd
     description: New user defaults
     format: keyvalue
@@ -51,3 +144,12 @@ FILES
         keyword: SHELL
         description: Default login shell
         type: path
+
+        keyword: INACTIVE
+        description: Days after password expiry before locking the account
+        type: integer
+        minimum: -1
+
+        keyword: SKEL
+        description: Template for new home directories
+        type: directory
