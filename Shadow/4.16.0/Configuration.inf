@@ -2,6 +2,15 @@ FILES
     path: /etc/login.defs
     description: Login defaults
     format: directive
+    separator: space
+    comments:
+        #
+    caseSensitive: false
+    flags: true
+    includes:
+        keyword: include
+        keyword: confdir
+        keyword: sourcedir
     entries:
         keyword: PASS_MAX_DAYS
         description: Maximum password age in days
@@ -124,6 +133,12 @@ FILES
     path: /etc/default/useradd
     description: New user defaults
     format: keyvalue
+    separator: =
+    comments:
+        #
+        ;
+    includes:
+        keyword: include
     entries:
         keyword: GROUP
         description: Default primary group identifier

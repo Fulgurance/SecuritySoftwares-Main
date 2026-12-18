@@ -2,6 +2,10 @@ FILES
     path: /etc/conf.d/dmcrypt
     description: Encrypted volume service
     format: assignment
+    separator: =
+    comments:
+        #
+    quotation: double
     entries:
         keyword: dmcrypt_key_timeout
         description: Key timeout in seconds
