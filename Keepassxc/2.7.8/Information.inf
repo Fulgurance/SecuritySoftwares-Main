@@ -11,6 +11,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/keepassxreboot/keepassxc
 DEPENDENCIES
+        @ProgrammingTools-Main:Cmake>=3.27.2
         @BaseLibraries-Main:Zlib>=1.2.13(Minizip)
         @QtLibraries-Main:Qtsvg>=5.0.0 ~ <6.0.0
         @QtLibraries-Main:Qttools>=5.0.0 ~ <6.0.0

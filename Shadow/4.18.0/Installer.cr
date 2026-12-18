@@ -38,7 +38,7 @@ class Target < ISM::Software
                         text:       "#ENCRYPT_METHOD DES",
                         newText:    "ENCRYPT_METHOD SHA512")
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}/usr/bin/")
+        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/")
     end
 
     def configure
@@ -62,20 +62,20 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "exec_prefix=/usr pamddir= DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "exec_prefix=/usr pamddir= DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeSource( arguments:  "-C man DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install-man",
+        makeSource( arguments:  "-C man DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install-man",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/default")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/etc/pam.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/default")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d")
 
         useraddData = <<-CODE
         GROUP=999
         CREATE_MAIL_SPOOL=no
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/default/useradd",useraddData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/default/useradd",useraddData)
 
         loginDefsOptions = ["FAIL_DELAY",
                             "FAILLOG_ENAB",
@@ -96,7 +96,7 @@ class Target < ISM::Software
 
         if option("Linux-Pam")
             loginDefsOptions.each do |loginOption|
-                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/login.defs",
+                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/login.defs",
                                 text:       "##{loginOption}",
                                 newText:    "#{loginOption}")
             end
@@ -112,12 +112,12 @@ class Target < ISM::Software
             session   include     system-session
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/login",loginData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/login",loginData)
 
             passwdData = <<-CODE
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/passwd",passwdData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/passwd",passwdData)
 
             suData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -127,7 +127,7 @@ class Target < ISM::Software
             session   required    pam_env.so
             session   include     system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/su",suData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/su",suData)
 
             chageData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -136,7 +136,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/chage",chageData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chage",chageData)
 
             chfnData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -145,7 +145,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/chfn",chfnData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chfn",chfnData)
 
             chgpasswdData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -154,7 +154,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/chgpasswd",chgpasswdData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chgpasswd",chgpasswdData)
 
             chpasswdData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -163,7 +163,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/chpasswd",chpasswdData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chpasswd",chpasswdData)
 
             chshData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -172,7 +172,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/chsh",chshData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chsh",chshData)
 
             groupaddData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -181,7 +181,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/groupadd",groupaddData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupadd",groupaddData)
 
             groupdelData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -190,7 +190,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/groupdel",groupdelData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupdel",groupdelData)
 
             groupmemsData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -199,7 +199,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/groupmems",groupmemsData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupmems",groupmemsData)
 
             groupmodData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -208,7 +208,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/groupmod",groupmodData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupmod",groupmodData)
 
             newusersData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -217,7 +217,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/newusers",newusersData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/newusers",newusersData)
 
             useraddData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -226,7 +226,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/useradd",useraddData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/useradd",useraddData)
 
             userdelData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -235,7 +235,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/userdel",userdelData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/userdel",userdelData)
 
             usermodData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -244,10 +244,10 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/usermod",usermodData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/usermod",usermodData)
         else
             loginDefsOptions.each do |loginOption|
-                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/login.defs",
+                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/login.defs",
                                 text:       "#{loginOption}",
                                 newText:    "##{loginOption}")
             end
@@ -261,22 +261,22 @@ class Target < ISM::Software
         runGrpconvCommand
 
         if option("Linux-Pam")
-            if File.exists?("#{Ism.settings.rootPath}etc/login.access")
-                moveFile(   "#{Ism.settings.rootPath}etc/login.access",
-                            "#{Ism.settings.rootPath}etc/login.access.NOUSE")
+            if File.exists?("#{rootPath}etc/login.access")
+                moveFile(   "#{rootPath}etc/login.access",
+                            "#{rootPath}etc/login.access.NOUSE")
             end
-            if File.exists?("#{Ism.settings.rootPath}etc/limits")
-                moveFile(   "#{Ism.settings.rootPath}etc/limits",
-                            "#{Ism.settings.rootPath}etc/limits.NOUSE")
+            if File.exists?("#{rootPath}etc/limits")
+                moveFile(   "#{rootPath}etc/limits",
+                            "#{rootPath}etc/limits.NOUSE")
             end
         else
-            if File.exists?("#{Ism.settings.rootPath}etc/login.access.NOUSE")
-                moveFile(   "#{Ism.settings.rootPath}etc/login.access.NOUSE",
-                            "#{Ism.settings.rootPath}etc/login.access")
+            if File.exists?("#{rootPath}etc/login.access.NOUSE")
+                moveFile(   "#{rootPath}etc/login.access.NOUSE",
+                            "#{rootPath}etc/login.access")
             end
-            if File.exists?("#{Ism.settings.rootPath}etc/limits.NOUSE")
-                moveFile(   "#{Ism.settings.rootPath}etc/limits.NOUSE",
-                            "#{Ism.settings.rootPath}etc/limits")
+            if File.exists?("#{rootPath}etc/limits.NOUSE")
+                moveFile(   "#{rootPath}etc/limits.NOUSE",
+                            "#{rootPath}etc/limits")
             end
         end
 

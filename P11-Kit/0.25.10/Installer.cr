@@ -36,14 +36,14 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
         makeLink(   target: "/usr/libexec/p11-kit/trust-extract-compat",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/bin/update-ca-certificates",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/update-ca-certificates",
                     type:   :symbolicLinkByOverwrite)
 
         makeLink(   target: "./pkcs11/p11-kit-trust.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}usr/lib64/libnssckbi.so",
+                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/libnssckbi.so",
                     type:   :symbolicLinkByOverwrite)
     end
 

@@ -18,10 +18,10 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
                     path:       buildDirectoryPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/")
 
         if option("Openrc")
             dmcryptData = <<-CODE
@@ -39,7 +39,7 @@ class Target < ISM::Software
             dmcrypt_retries=5
 
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/conf.d/dmcrypt",dmcryptData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/dmcrypt",dmcryptData)
 
             prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dmcrypt-Init.d",
                                                 name:   "dmcrypt")

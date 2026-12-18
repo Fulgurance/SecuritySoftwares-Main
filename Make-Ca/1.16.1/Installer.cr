@@ -3,7 +3,7 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        stage = File.expand_path("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}")
+        stage = File.expand_path("#{builtSoftwareDirectoryPath}#{rootPath}")
         additions = "#{workDirectoryPath}/Make-Ca-#{version}-Additions"
 
         makeSource( arguments:  "DESTDIR=#{stage} install",
@@ -22,8 +22,8 @@ class Target < ISM::Software
                          "etc/pki/tls/certs/ca-bundle.crt",
                          "etc/pki/tls/java/cacerts"]
 
-        if !Ism.targetSystemInformation.handleChroot && Ism.settings.rootPath != "/"
-            arguments << "-l" << "#{Ism.settings.rootPath}/etc/ssl/local"
+        if !handleChroot && rootPath != "/"
+            arguments << "-l" << "#{rootPath}/etc/ssl/local"
         end
 
         if option("Nss")

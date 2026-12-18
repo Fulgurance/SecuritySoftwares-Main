@@ -25,7 +25,7 @@ class Target < ISM::Software
                         text:       "INSTALL_LIBS=libcrypto.a libssl.a",
                         newText:    "INSTALL_LIBS=")
 
-        makeSource( arguments:  "MANSUFFIX=ssl DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+        makeSource( arguments:  "MANSUFFIX=ssl DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

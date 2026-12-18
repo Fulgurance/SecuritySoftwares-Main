@@ -21,7 +21,7 @@ class Target < ISM::Software
                                 LIBDIR=/usr/lib                                                 \
                                 BINDIR=/usr/bin                                                 \
                                 SBINDIR=/usr/sbin                                               \
-                                DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath}  \
+                                DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath}  \
                                 install",
                     path:       buildDirectoryPath)
     end

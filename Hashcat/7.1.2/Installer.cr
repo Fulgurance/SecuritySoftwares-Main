@@ -29,7 +29,7 @@ class Target < ISM::Software
                                 USE_SYSTEM_ZLIB=1       \
                                 USE_SYSTEM_XXHASH=1     \
                                 VERSION_PURE=#{version} \
-                                DESTDIR=#{builtSoftwareDirectoryPath}/#{Ism.settings.rootPath} install",
+                                DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
                     path:       buildDirectoryPath)
     end
 

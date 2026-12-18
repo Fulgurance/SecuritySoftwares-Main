@@ -23,14 +23,14 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}  \
-                                install_uid=#{systemId}                                         \
-                                install_gid=#{systemId}                                         \
+        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath}  \
+                                install_uid=#{securityId}                                         \
+                                install_gid=#{securityId}                                         \
                                 install",
                     path:       buildDirectoryPath)
 
         if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
 
             sudoData = <<-CODE
             auth      include     system-auth
@@ -38,17 +38,17 @@ class Target < ISM::Software
             session   required    pam_env.so
             session   include     system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/sudo",sudoData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sudo",sudoData)
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d")
 
         jdkData = <<-CODE
         Defaults env_keep += JAVA_HOME
         Defaults env_keep += CLASSPATH
         Defaults env_keep += _JAVA_OPTIONS
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d/jdk",jdkData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/jdk",jdkData)
 
         qtData = <<-CODE
         Defaults env_keep += QT5DIR
@@ -56,27 +56,27 @@ class Target < ISM::Software
         Defaults env_keep += QT_PLUGIN_PATH
         Defaults env_keep += QML2_IMPORT_PATH
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d/qt",qtData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/qt",qtData)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d")
 
         kdeData = <<-CODE
         Defaults env_keep += KF5_PREFIX
         Defaults env_keep += KF6_PREFIX
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d/kde",kdeData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/kde",kdeData)
 
         sudoConfigData = <<-CODE
         Defaults secure_path="/usr/sbin:/usr/bin"
         Defaults timestamp_timeout=0,pwfeedback
         %wheel ALL=(ALL) ALL
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d/00-sudo",sudoConfigData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/00-sudo",sudoConfigData)
 
         ismConfigData = <<-CODE
         ism ALL=(ALL) NOPASSWD: ALL
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/sudoers.d/ism",ismConfigData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/ism",ismConfigData)
     end
 
 end

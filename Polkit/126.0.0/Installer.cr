@@ -36,10 +36,10 @@ class Target < ISM::Software
 
         runNinjaCommand(arguments:      "install",
                         path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}"})
+                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
 
         if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d")
+            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
 
             polkitData = <<-CODE
             auth     include        system-auth
@@ -47,17 +47,17 @@ class Target < ISM::Software
             password include        system-password
             session  include        system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/pam.d/polkit-1",polkitData)
+            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/polkit-1",polkitData)
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/polkit-1/rules.d/")
+        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/polkit-1/rules.d/")
 
         adminData = <<-CODE
         polkit.addAdminRule(function(action, subject) {
             return ["unix-group:wheel"];
         });
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}etc/polkit-1/rules.d/10-admin.rules",adminData)
+        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/polkit-1/rules.d/10-admin.rules",adminData)
     end
 
 end

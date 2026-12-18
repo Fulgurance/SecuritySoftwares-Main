@@ -57,7 +57,7 @@ class Target < ISM::Software
                 if (file[-3..-1] == ".py") || (file[-3..-1] == ".pl")
 
                     makeLink(   target: "../share/john/#{fileName}",
-                        path:   "#{builtSoftwareDirectoryPath}#{Ism.settings.rootPath}/usr/bin/#{fileName}",
+                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{fileName}",
                         type:   :symbolicLink)
 
                 end
