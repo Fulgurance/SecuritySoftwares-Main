@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.sudo.ws/
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0
+    @SystemBase-Main:SystemBase>=0.2.0
 OPTIONS
     name: Linux-Pam
     description: Enable linux-pam support

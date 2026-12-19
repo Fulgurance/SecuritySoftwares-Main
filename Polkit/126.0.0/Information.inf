@@ -11,10 +11,10 @@ DESCRIPTION
 WEBSITE
     https://github.com/polkit-org/polkit
 DEPENDENCIES
-        @BaseLibraries-Main:Glib>=2.76.4
-        @BaseLibraries-Main:Duktape>=2.7.0
-        @SystemUsers-Main:Polkitd>=0.1.0
-        @SystemGroups-Main:Polkitd>=0.1.0
+    @BaseLibraries-Main:Glib>=2.76.4
+    @BaseLibraries-Main:Duktape>=2.7.0
+    @SystemUsers-Main:Polkitd>=0.1.0
+    @SystemGroups-Main:Polkitd>=0.1.0
 OPTIONS
     name: Js
     description: Enable js support

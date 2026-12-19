@@ -11,12 +11,12 @@ DESCRIPTION
 WEBSITE
      https://github.com/shadow-maint/shadow
 DEPENDENCIES
-        @SystemBase-Main:SystemBase>=0.2.0(Pass3)
-        @SecuritySoftwares-Main:Acl>=2.3.1
-        @Utilities-Main:Attr>=2.5.1
-        @BaseLibraries-Main:Libcap>=2.69.0
-        @BaseLibraries-Main:Libtool>=2.4.7
-        @SecurityLibraries-Main:Libxcrypt>=4.4.36
+    @SystemBase-Main:SystemBase>=0.2.0(Pass3)
+    @SecuritySoftwares-Main:Acl>=2.3.1
+    @Utilities-Main:Attr>=2.5.1
+    @BaseLibraries-Main:Libcap>=2.69.0
+    @BaseLibraries-Main:Libtool>=2.4.7
+    @SecurityLibraries-Main:Libxcrypt>=4.4.36
 OPTIONS
     name: Cracklib
     description: Enable cracklib support to enforce passwords

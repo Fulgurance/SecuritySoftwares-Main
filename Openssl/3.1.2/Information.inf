@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.openssl.org/
 DEPENDENCIES
-        @BaseLibraries-Main:Zlib>=1.2.13
+    @BaseLibraries-Main:Zlib>=1.2.13
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support

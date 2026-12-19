@@ -11,8 +11,8 @@ DESCRIPTION
 WEBSITE
     https://www.gnupg.org/related_software/pinentry/index.html
 DEPENDENCIES
-        @SecurityLibraries-Main:Libassuan>=2.5.6
-        @SecurityLibraries-Main:Libgpg-Error>=1.47.0
+    @SecurityLibraries-Main:Libassuan>=2.5.6
+    @SecurityLibraries-Main:Libgpg-Error>=1.47.0
 OPTIONS
     name: Emacs
     description: Enable emacs support

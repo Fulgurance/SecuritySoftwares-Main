@@ -11,7 +11,7 @@ DESCRIPTION
 WEBSITE
     https://www.openssl.org/
 DEPENDENCIES
-        @ProgrammingLanguages-Main:Perl>=5.40.0
+    @ProgrammingLanguages-Main:Perl>=5.40.0
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support

@@ -11,4 +11,4 @@ DESCRIPTION
 WEBSITE
     https://github.com/openwall/john
 DEPENDENCIES
-        @NetworkingLibraries-Main:Libpcap>=1.10.5
+    @NetworkingLibraries-Main:Libpcap>=1.10.5
