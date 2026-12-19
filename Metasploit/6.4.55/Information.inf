@@ -14,8 +14,3 @@ DEPENDENCIES
         @ProgrammingLanguages-Main:Ruby>=3.4.4
         @ProgrammingLanguages-Main:Perl>=5.40.0
         @BaseLibraries-Main:FindBin>=1.54.0
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

@@ -15,8 +15,3 @@ DEPENDENCIES
         @SecurityLibraries-Main:XxHash>=0.8.3
         @Archivers-Main:Unrar>=6.2.10
         @BaseLibraries-Main:Opencl-Icd-Loader>=0.0.0-20241024
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

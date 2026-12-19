@@ -12,20 +12,13 @@ WEBSITE
     https://github.com/gentoo/pax-utils
 DEPENDENCIES
         @BaseLibraries-Main:Pyelftools>=0.31.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Libcap
     description: Enable licap support
     dependencies:
         @BaseLibraries-Main:Libcap>=2.69.0
-    kernelDependencies:
 
     name: Libseccomp
     description: Enable libseccomp support
     dependencies:
         @BaseLibraries-Main:Libseccomp>=2.5.4
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

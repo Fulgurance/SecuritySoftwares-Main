@@ -18,32 +18,23 @@ DEPENDENCIES
         @BaseLibraries-Main:Openldap>=2.6.6
         @SecurityLibraries-Main:Gnutls>=3.8.1
         @SecuritySoftwares-Main:Pinentry>=1.2.1
-KERNELDEPENDENCIES
 OPTIONS
     name: Curl
     description: Enable curl support
     dependencies:
         @NetworkingLibraries-Main:Curl>=8.2.1
-    kernelDependencies:
 
     name: Libfuse
     description: Enable libfuse support
     dependencies:
         @FileSystems-Main:Libfuse>=3.16.1
-    kernelDependencies:
 
     name: Libusb
     description: Enable libusb support
     dependencies:
         @BaseLibraries-Main:Libusb>=1.0.26
-    kernelDependencies:
 
     name: Sqlite
     description: Enable sqlite support
     dependencies:
         @DatabaseLibraries-Main:Sqlite>=3.42.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

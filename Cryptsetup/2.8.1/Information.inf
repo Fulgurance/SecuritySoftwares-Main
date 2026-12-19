@@ -23,38 +23,28 @@ OPTIONS
     description: Enable openrc support
     dependencies:
         @InitSystems-Main:Openrc>=0.46.0
-    kernelDependencies:
 
     name: Libpwquality
     description: Enable libpwquality support
     dependencies:
         @SecurityLibraries-Main:Libpwquality>=1.4.5
-    kernelDependencies:
 
     name: Xts
     description: Enable xts support
-    dependencies:
     kernelDependencies:
         CONFIG_CRYPTO_XTS
 
     name: Sha256
     description: Enable sha256 support
-    dependencies:
     kernelDependencies:
         CONFIG_CRYPTO_SHA256
 
     name: Aes
     description: Enable aes support
-    dependencies:
     kernelDependencies:
         CONFIG_CRYPTO_AES
 
     name: SymmetricKeyCipher
     description: Enable symmetric key cipher support
-    dependencies:
     kernelDependencies:
         CONFIG_CRYPTO_USER_API_SKCIPHER
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

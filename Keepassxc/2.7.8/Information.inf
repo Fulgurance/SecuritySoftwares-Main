@@ -18,8 +18,3 @@ DEPENDENCIES
         @QtLibraries-Main:Qtx11extras>=5.0.0 ~ <6.0.0
         @SecurityLibraries-Main:Botan>=3.4.0
         @SecuritySoftwares-Main:Argon2>=0.0.0-20190702
-KERNELDEPENDENCIES
-OPTIONS
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES

@@ -12,14 +12,8 @@ WEBSITE
     https://github.com/lfs-book/make-ca
 DEPENDENCIES
         @SecuritySoftwares-Main:P11-Kit>=0.25.0
-KERNELDEPENDENCIES
 OPTIONS
     name: Nss
     description: Enable nss support
     dependencies:
         @SecurityLibraries-Main:Nss>=3.92.0
-    kernelDependencies:
-
-UNIQUEDEPENDENCIES
-OPTIONGROUPS
-ALLOWCODEPENDENCIES
