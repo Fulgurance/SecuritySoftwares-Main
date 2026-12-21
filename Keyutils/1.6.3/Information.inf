@@ -1,5 +1,3 @@
-PORT
-    SecuritySoftwares-Main
 NAME
     Keyutils
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Tools used to control the key management system built into the Linux kernel
+    Lists and manages authentication keys and keyrings maintained by the Linux kernel.
 WEBSITE
     https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
 DEPENDENCIES

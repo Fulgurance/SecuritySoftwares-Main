@@ -1,5 +1,3 @@
-PORT
-    SecuritySoftwares-Main
 NAME
     Make-Ca
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Utility to deliver and manage a complete PKI configuration for workstations and servers using only standard Unix utilities
+    Builds system certificate trust stores from a curated collection of root certificates.
 WEBSITE
     https://github.com/lfs-book/make-ca
 DEPENDENCIES

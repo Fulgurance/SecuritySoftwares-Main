@@ -1,5 +1,3 @@
-PORT
-    SecuritySoftwares-Main
 NAME
     Keepassxc
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Cross-platform community-driven port of the Windows application Keepass Password Safe
+    Stores passwords and other credentials in an encrypted local database with a desktop interface.
 WEBSITE
     https://github.com/keepassxreboot/keepassxc
 DEPENDENCIES

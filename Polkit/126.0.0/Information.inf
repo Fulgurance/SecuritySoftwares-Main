@@ -1,5 +1,3 @@
-PORT
-    SecuritySoftwares-Main
 NAME
     Polkit
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Toolkit for defining and handling authorizations
+    Evaluates authorisation rules for applications requesting privileged system operations.
 WEBSITE
     https://github.com/polkit-org/polkit
 DEPENDENCIES

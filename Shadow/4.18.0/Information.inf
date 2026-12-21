@@ -1,5 +1,3 @@
-PORT
-    SecuritySoftwares-Main
 NAME
     Shadow
 VERSION
@@ -7,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Utility for converting UNIX password files to the shadow password format, plus programs for managing user and group accounts
+    Manages local user accounts, groups, password records and account expiry settings.
 WEBSITE
      https://github.com/shadow-maint/shadow
 DEPENDENCIES
