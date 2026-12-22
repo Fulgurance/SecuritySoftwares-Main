@@ -3,15 +3,15 @@ class Target < ISM::Software
     def prepareInstallation
         super
 
-        stage = File.expand_path("#{builtSoftwareDirectoryPath}#{rootPath}")
-        additions = "#{workDirectoryPath}/Make-Ca-#{version}-Additions"
+        stage = stagedPath
+        additions = "#{workPath}/Make-Ca-#{version}-Additions"
 
-        makeSource( arguments:  "DESTDIR=#{stage} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stage} install",
+                    path:       buildPath)
 
-        makeDirectory("#{stage}/etc/ssl/local")
+        createDirectory(path: "#{stage}/etc/ssl/local")
 
-        fileReplaceText(    path:   "#{additions}/pkcs11/modules/p11-kit-trust.module",
+        replaceFileText(    path:   "#{additions}/pkcs11/modules/p11-kit-trust.module",
                             text:   "@STAGE@",
                             newText: stage)
 
@@ -26,7 +26,7 @@ class Target < ISM::Software
             arguments << "-l" << "#{rootPath}/etc/ssl/local"
         end
 
-        if option("Nss")
+        if option(name: "Nss")
             arguments << "-n"
             requiredFiles << "etc/pki/nssdb/cert9.db" << "etc/pki/nssdb/key4.db" << "etc/pki/nssdb/pkcs11.txt"
         end
@@ -36,7 +36,7 @@ class Target < ISM::Software
                             configuration:  additions,
                             requiredFiles:  requiredFiles)
 
-        fileReplaceText(    path:       "#{stage}/etc/pki/anchors.md5sums",
+        replaceFileText(    path:       "#{stage}/etc/pki/anchors.md5sums",
                             text:       "  #{stage}/",
                             newText:    "  /")
     end

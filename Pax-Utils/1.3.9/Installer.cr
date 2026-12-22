@@ -14,25 +14,25 @@ class Target < ISM::Software
                                     --prefix=/usr                                                   \
                                     --buildtype=release                                             \
                                     -Dlddtree_implementation=sh                                     \
-                                    -Duse_libcap=#{option("Libcap") ? "enabled" : "disabled"}       \
-                                    -Duse_seccomp=#{option("Libseccomp") ? "true" : "false"}        \
+                                    -Duse_libcap=#{option(name: "Libcap") ? "enabled" : "disabled"}       \
+                                    -Duse_seccomp=#{option(name: "Libseccomp") ? "true" : "false"}        \
                                     -Dtests=false                                                   \
                                     -Duse_fuzzing=false",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
     end
 
 end

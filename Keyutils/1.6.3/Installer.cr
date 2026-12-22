@@ -3,7 +3,7 @@ class Target < ISM::Software
     def prepare
         super
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/Makefile",
+        replaceFileText(path:       "#{buildPath}/Makefile",
                         text:       "$(LIBDIR)/$(PKGCONFIG_DIR)",
                         newText:    "/usr/lib/pkgconfig")
     end
@@ -11,19 +11,19 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "NO_ARLIB=1                                                     \
+        runMakeCommand( arguments:  "NO_ARLIB=1                                                     \
                                 LIBDIR=/usr/lib                                                 \
                                 BINDIR=/usr/bin                                                 \
                                 SBINDIR=/usr/sbin                                               \
-                                DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath}  \
+                                DESTDIR=#{stagedPath}  \
                                 install",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
     end
 
 end

@@ -9,25 +9,25 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                                          \
-                                    --enable-inside-emacs=#{option("Emacs") ? "yes" : "no"} \
-                                    --enable-pinentry-qt=#{option("Qtbase") ? "yes" : "no"}     \
-                                    --enable-pinentry-gtk2=#{option("Gtk") ? "yes" : "no"} \
+        runConfigureCommand(arguments:  "--prefix=/usr                                          \
+                                    --enable-inside-emacs=#{option(name: "Emacs") ? "yes" : "no"} \
+                                    --enable-pinentry-qt=#{option(name: "Qtbase") ? "yes" : "no"}     \
+                                    --enable-pinentry-gtk2=#{option(name: "Gtk") ? "yes" : "no"} \
                                     --enable-pinentry-tty",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

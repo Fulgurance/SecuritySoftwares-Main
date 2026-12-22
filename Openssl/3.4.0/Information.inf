@@ -20,3 +20,9 @@ OPTIONS
     description: Enable x32 bits support
     kernelDependencies:
         CONFIG_X86_X32
+ALLOWEDLOCALTOOLS
+    name: Config
+    type: Script
+    location: Source
+    path: config
+    phases: Configure

@@ -6,13 +6,13 @@ class Target < ISM::Software
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildDirectoryPath)
+                                path: buildPath)
     end
 
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr          \
+        runConfigureCommand(arguments:  "--prefix=/usr          \
                                     --with-systemwide       \
                                     --disable-native-tests  \
                                     --enable-openmp         \
@@ -20,44 +20,44 @@ class Target < ISM::Software
                                     --disable-opencl         \
                                     --enable-pkg-config     \
                                     --enable-pcap",
-                        path:       buildDirectoryPath,
+                        path:       buildPath,
                         relatedToMainBuild: false)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/etc/john/")
-        makeDirectory("#{builtSoftwareDirectoryPath}/usr/share/john/")
-        makeDirectory("#{builtSoftwareDirectoryPath}/usr/bin/")
+        createDirectory(path: "#{stagingPath}/etc/john/")
+        createDirectory(path: "#{stagingPath}/usr/share/john/")
+        createDirectory(path: "#{stagingPath}/usr/bin/")
 
-        moveFile("#{mainWorkDirectoryPath}/run/*.conf","#{builtSoftwareDirectoryPath}/etc/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/*.chr","#{builtSoftwareDirectoryPath}/etc/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/password.lst","#{builtSoftwareDirectoryPath}/etc/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/rules","#{builtSoftwareDirectoryPath}/etc/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/ztex","#{builtSoftwareDirectoryPath}/etc/john/")
+        moveFile(path: "#{sourcePath}/run/*.conf",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{sourcePath}/run/*.chr",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{sourcePath}/run/password.lst",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{sourcePath}/run/rules",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{sourcePath}/run/ztex",newPath: "#{stagingPath}/etc/john/")
 
-        moveFile("#{mainWorkDirectoryPath}/run/lib","#{builtSoftwareDirectoryPath}/usr/share/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/*.pl","#{builtSoftwareDirectoryPath}/usr/share/john/")
-        moveFile("#{mainWorkDirectoryPath}/run/*.py","#{builtSoftwareDirectoryPath}/usr/share/john/")
+        moveFile(path: "#{sourcePath}/run/lib",newPath: "#{stagingPath}/usr/share/john/")
+        moveFile(path: "#{sourcePath}/run/*.pl",newPath: "#{stagingPath}/usr/share/john/")
+        moveFile(path: "#{sourcePath}/run/*.py",newPath: "#{stagingPath}/usr/share/john/")
 
-        moveFile("#{mainWorkDirectoryPath}/run/john","#{builtSoftwareDirectoryPath}/usr/bin/john")
-        moveFile("#{mainWorkDirectoryPath}/run/mailer","#{builtSoftwareDirectoryPath}/usr/bin/john-mailer")
+        moveFile(path: "#{sourcePath}/run/john",newPath: "#{stagingPath}/usr/bin/john")
+        moveFile(path: "#{sourcePath}/run/mailer",newPath: "#{stagingPath}/usr/bin/john-mailer")
 
-        directoryContent("#{builtSoftwareDirectoryPath}/usr/share/john").each do |file|
+        dirContent(path: "#{stagingPath}/usr/share/john").each do |file|
             fileName = file.lchop(file[0..file.rindex("/")])
 
-            if !File.symlink?(file) && !File.directory?(file)
+            if !isSymlink?(path: file, type: :staged) && !isDir?(path: file, type: :staged)
                 if (file[-3..-1] == ".py") || (file[-3..-1] == ".pl")
 
-                    makeLink(   target: "../share/john/#{fileName}",
-                        path:   "#{builtSoftwareDirectoryPath}#{rootPath}/usr/bin/#{fileName}",
+                    createSymlink(   target: "../share/john/#{fileName}",
+                        path:   "#{stagedPath}/usr/bin/#{fileName}",
                         type:   :symbolicLink)
 
                 end

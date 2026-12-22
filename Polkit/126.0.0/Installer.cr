@@ -14,32 +14,32 @@ class Target < ISM::Software
                                     --prefix=/usr                                                           \
                                     --buildtype=release                                                     \
                                     -Dos_type=\"lfs\"                                                       \
-                                    #{option("Elogind") ? "-Dsession_tracking=elogind" : ""}             \
-                                    -Dauthfw=#{option("Linux-Pam") ? "pam" : "shadow"}                      \
-                                    -Dintrospection=#{option("Gobject-Introspection") ? "true" : "false"}   \
-                                    #{option("Js") ? "-Djs_engine=mozjs" : ""}                              \
+                                    #{option(name: "Elogind") ? "-Dsession_tracking=elogind" : ""}             \
+                                    -Dauthfw=#{option(name: "Linux-Pam") ? "pam" : "shadow"}                      \
+                                    -Dintrospection=#{option(name: "Gobject-Introspection") ? "true" : "false"}   \
+                                    #{option(name: "Js") ? "-Djs_engine=mozjs" : ""}                              \
                                     -Dman=false                                                             \
                                     -Dexamples=false                                                        \
                                     -Dgtk_doc=false                                                         \
                                     -Dtests=false",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        if option(name: "Linux-Pam")
+            createDirectory(path: "#{stagedPath}etc/pam.d")
 
             polkitData = <<-CODE
             auth     include        system-auth
@@ -47,17 +47,17 @@ class Target < ISM::Software
             password include        system-password
             session  include        system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/polkit-1",polkitData)
+            writeFile(path: "#{stagedPath}etc/pam.d/polkit-1",data: polkitData)
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/polkit-1/rules.d/")
+        createDirectory(path: "#{stagedPath}etc/polkit-1/rules.d/")
 
         adminData = <<-CODE
         polkit.addAdminRule(function(action, subject) {
             return ["unix-group:wheel"];
         });
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/polkit-1/rules.d/10-admin.rules",adminData)
+        writeFile(path: "#{stagedPath}etc/polkit-1/rules.d/10-admin.rules",data: adminData)
     end
 
 end

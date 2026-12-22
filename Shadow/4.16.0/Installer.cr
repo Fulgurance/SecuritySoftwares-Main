@@ -3,79 +3,79 @@ class Target < ISM::Software
     def prepare
         super
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/src/Makefile.in",
+        replaceFileText(path:       "#{buildPath}/src/Makefile.in",
                         text:       "groups$(EXEEXT) ",
                         newText:    "")
 
-        replaceTextAllFilesRecursivelyNamed(path:       "#{buildDirectoryPath}/man",
+        replaceTextInFiles(path:       "#{buildPath}/man",
                                             filename:   "Makefile.in",
                                             text:       "groups.1 ",
                                             newText:    " ")
 
-        replaceTextAllFilesRecursivelyNamed(path:       "#{buildDirectoryPath}/man",
+        replaceTextInFiles(path:       "#{buildPath}/man",
                                             filename:   "Makefile.in",
                                             text:       "getspnam.3 ",
                                             newText:    " ")
 
-        replaceTextAllFilesRecursivelyNamed(path:       "#{buildDirectoryPath}/man",
+        replaceTextInFiles(path:       "#{buildPath}/man",
                                             filename:   "Makefile.in",
                                             text:       "passwd.5 ",
                                             newText:    " ")
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/etc/login.defs",
+        replaceFileText(path:       "#{buildPath}/etc/login.defs",
                         text:       "/var/spool/mail",
                         newText:    "/var/mail")
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/etc/login.defs",
+        replaceFileText(path:       "#{buildPath}/etc/login.defs",
                         text:       "PATH=/sbin:/bin:/usr/sbin:/usr/bin",
                         newText:    "PATH=/usr/sbin:/usr/bin")
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/etc/login.defs",
+        replaceFileText(path:       "#{buildPath}/etc/login.defs",
                         text:       "PATH=/bin:/usr/sbin",
                         newText:    "PATH=/usr/bin")
 
-        fileReplaceText(path:       "#{buildDirectoryPath}/etc/login.defs",
+        replaceFileText(path:       "#{buildPath}/etc/login.defs",
                         text:       "#ENCRYPT_METHOD DES",
                         newText:    "ENCRYPT_METHOD SHA512")
 
-        makeDirectory("#{builtSoftwareDirectoryPath}/#{rootPath}/usr/bin/")
+        createDirectory(path: "#{stagedPath}/usr/bin/")
     end
 
     def configure
         super
 
-        configureSource(arguments:  "--sysconfdir=/etc                                                  \
+        runConfigureCommand(arguments:  "--sysconfdir=/etc                                                  \
                                     --without-libbsd                                                    \
                                     --with-{b,yes}crypt                                                 \
                                     --disable-static                                                    \
-                                    #{option("Cracklib") ? "--with-libcrack" : "--without-libcrack"}    \
-                                    #{option("Linux-Pam") ? "--with-libpam" : "--without-libpam"}",
-                        path:       buildDirectoryPath)
+                                    #{option(name: "Cracklib") ? "--with-libcrack" : "--without-libcrack"}    \
+                                    #{option(name: "Linux-Pam") ? "--with-libpam" : "--without-libpam"}",
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
 
     def prepareInstallation
         super
 
-        makeSource( arguments:  "exec_prefix=/usr pamddir= DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "exec_prefix=/usr pamddir= DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeSource( arguments:  "-C man DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install-man",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "-C man DESTDIR=#{stagedPath} install-man",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/default")
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}/etc/pam.d")
+        createDirectory(path: "#{stagedPath}/etc/default")
+        createDirectory(path: "#{stagedPath}/etc/pam.d")
 
         useraddData = <<-CODE
         GROUP=999
         CREATE_MAIL_SPOOL=no
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/default/useradd",useraddData)
+        writeFile(path: "#{stagedPath}etc/default/useradd",data: useraddData)
 
         loginDefsOptions = ["FAIL_DELAY",
                             "FAILLOG_ENAB",
@@ -94,9 +94,9 @@ class Target < ISM::Software
                             "CHFN_AUTH ENCRYPT_METHOD",
                             "ENVIRON_FILE"]
 
-        if option("Linux-Pam")
+        if option(name: "Linux-Pam")
             loginDefsOptions.each do |loginOption|
-                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/login.defs",
+                replaceFileText(path:       "#{stagedPath}etc/login.defs",
                                 text:       "##{loginOption}",
                                 newText:    "#{loginOption}")
             end
@@ -112,12 +112,12 @@ class Target < ISM::Software
             session   include     system-session
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/login",loginData)
+            writeFile(path: "#{stagedPath}etc/pam.d/login",data: loginData)
 
             passwdData = <<-CODE
             password  include     system-password
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/passwd",passwdData)
+            writeFile(path: "#{stagedPath}etc/pam.d/passwd",data: passwdData)
 
             suData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -127,7 +127,7 @@ class Target < ISM::Software
             session   required    pam_env.so
             session   include     system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/su",suData)
+            writeFile(path: "#{stagedPath}etc/pam.d/su",data: suData)
 
             chageData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -136,7 +136,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chage",chageData)
+            writeFile(path: "#{stagedPath}etc/pam.d/chage",data: chageData)
 
             chfnData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -145,7 +145,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chfn",chfnData)
+            writeFile(path: "#{stagedPath}etc/pam.d/chfn",data: chfnData)
 
             chgpasswdData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -154,7 +154,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chgpasswd",chgpasswdData)
+            writeFile(path: "#{stagedPath}etc/pam.d/chgpasswd",data: chgpasswdData)
 
             chpasswdData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -163,7 +163,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chpasswd",chpasswdData)
+            writeFile(path: "#{stagedPath}etc/pam.d/chpasswd",data: chpasswdData)
 
             chshData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -172,7 +172,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/chsh",chshData)
+            writeFile(path: "#{stagedPath}etc/pam.d/chsh",data: chshData)
 
             groupaddData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -181,7 +181,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupadd",groupaddData)
+            writeFile(path: "#{stagedPath}etc/pam.d/groupadd",data: groupaddData)
 
             groupdelData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -190,7 +190,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupdel",groupdelData)
+            writeFile(path: "#{stagedPath}etc/pam.d/groupdel",data: groupdelData)
 
             groupmemsData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -199,7 +199,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupmems",groupmemsData)
+            writeFile(path: "#{stagedPath}etc/pam.d/groupmems",data: groupmemsData)
 
             groupmodData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -208,7 +208,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/groupmod",groupmodData)
+            writeFile(path: "#{stagedPath}etc/pam.d/groupmod",data: groupmodData)
 
             newusersData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -217,7 +217,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/newusers",newusersData)
+            writeFile(path: "#{stagedPath}etc/pam.d/newusers",data: newusersData)
 
             useraddData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -226,7 +226,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/useradd",useraddData)
+            writeFile(path: "#{stagedPath}etc/pam.d/useradd",data: useraddData)
 
             userdelData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -235,7 +235,7 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/userdel",userdelData)
+            writeFile(path: "#{stagedPath}etc/pam.d/userdel",data: userdelData)
 
             usermodData = <<-CODE
             auth      sufficient  pam_rootok.so
@@ -244,10 +244,10 @@ class Target < ISM::Software
             session   include     system-session
             password  required    pam_permit.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/usermod",usermodData)
+            writeFile(path: "#{stagedPath}etc/pam.d/usermod",data: usermodData)
         else
             loginDefsOptions.each do |loginOption|
-                fileReplaceText(path:       "#{builtSoftwareDirectoryPath}#{rootPath}etc/login.defs",
+                replaceFileText(path:       "#{stagedPath}etc/login.defs",
                                 text:       "#{loginOption}",
                                 newText:    "##{loginOption}")
             end
@@ -260,23 +260,23 @@ class Target < ISM::Software
         runPwconvCommand
         runGrpconvCommand
 
-        if option("Linux-Pam")
-            if File.exists?("#{rootPath}etc/login.access")
-                moveFile(   "#{rootPath}etc/login.access",
-                            "#{rootPath}etc/login.access.NOUSE")
+        if option(name: "Linux-Pam")
+            if pathExists?(path: "/etc/login.access", type: :target)
+                moveFile(   path: "#{rootPath}etc/login.access",
+                            newPath: "#{rootPath}etc/login.access.NOUSE")
             end
-            if File.exists?("#{rootPath}etc/limits")
-                moveFile(   "#{rootPath}etc/limits",
-                            "#{rootPath}etc/limits.NOUSE")
+            if pathExists?(path: "/etc/limits", type: :target)
+                moveFile(   path: "#{rootPath}etc/limits",
+                            newPath: "#{rootPath}etc/limits.NOUSE")
             end
         else
-            if File.exists?("#{rootPath}etc/login.access.NOUSE")
-                moveFile(   "#{rootPath}etc/login.access.NOUSE",
-                            "#{rootPath}etc/login.access")
+            if pathExists?(path: "/etc/login.access.NOUSE", type: :target)
+                moveFile(   path: "#{rootPath}etc/login.access.NOUSE",
+                            newPath: "#{rootPath}etc/login.access")
             end
-            if File.exists?("#{rootPath}etc/limits.NOUSE")
-                moveFile(   "#{rootPath}etc/limits.NOUSE",
-                            "#{rootPath}etc/limits")
+            if pathExists?(path: "/etc/limits.NOUSE", type: :target)
+                moveFile(   path: "#{rootPath}etc/limits.NOUSE",
+                            newPath: "#{rootPath}etc/limits")
             end
         end
 

@@ -3,27 +3,27 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr  \
+        runConfigureCommand(arguments:  "--prefix=/usr  \
                                     --disable-asciidoc  \
                                     --disable-ssh-token",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath} install",
-                    path:       buildDirectoryPath)
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/")
+        createDirectory(path: "#{stagedPath}etc/conf.d/")
 
-        if option("Openrc")
+        if option(name: "Openrc")
             dmcryptData = <<-CODE
             # /etc/conf.d/dmcrypt
             # Global options:
@@ -39,17 +39,17 @@ class Target < ISM::Software
             dmcrypt_retries=5
 
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/conf.d/dmcrypt",dmcryptData)
+            writeFile(path: "#{stagedPath}etc/conf.d/dmcrypt",data: dmcryptData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Dmcrypt-Init.d",
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dmcrypt-Init.d",
                                                 name:   "dmcrypt")
         end
     end
 
     def deploy
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add dmcrypt boot")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add dmcrypt boot")
             end
         end
     end

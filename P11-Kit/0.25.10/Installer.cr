@@ -10,7 +10,7 @@ class Target < ISM::Software
         /usr/libexec/make-ca/copy-trust-modifications &&
         /usr/sbin/make-ca -r
         CODE
-        fileWriteData("#{mainWorkDirectoryPath}/trust/trust-extract-compat",data)
+        writeFile(path: "#{sourcePath}/trust/trust-extract-compat",data: data)
     end
 
     def configure
@@ -22,28 +22,28 @@ class Target < ISM::Software
                                     --prefix=/usr                           \
                                     --buildtype=release                     \
                                     -Dtrust_paths=/etc/pki/anchors",
-                        path:   mainWorkDirectoryPath)
+                        path:   sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        makeLink(   target: "/usr/libexec/p11-kit/trust-extract-compat",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/bin/update-ca-certificates",
+        createSymlink(   target: "/usr/libexec/p11-kit/trust-extract-compat",
+                    path:   "#{stagedPath}usr/bin/update-ca-certificates",
                     type:   :symbolicLinkByOverwrite)
 
-        makeLink(   target: "./pkcs11/p11-kit-trust.so",
-                    path:   "#{builtSoftwareDirectoryPath}#{rootPath}usr/lib64/libnssckbi.so",
+        createSymlink(   target: "./pkcs11/p11-kit-trust.so",
+                    path:   "#{stagedPath}usr/lib64/libnssckbi.so",
                     type:   :symbolicLinkByOverwrite)
     end
 

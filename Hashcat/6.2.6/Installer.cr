@@ -3,7 +3,7 @@ class Target < ISM::Software
     def build
         super
 
-        makeSource( arguments: "PREFIX=/usr         \
+        runMakeCommand( arguments: "PREFIX=/usr         \
                                 SHARED=1            \
                                 PRODUCTION=1        \
                                 ENABLE_BRAIN=1      \
@@ -13,13 +13,13 @@ class Target < ISM::Software
                                 USE_SYSTEM_ZLIB=1   \
                                 USE_SYSTEM_XXHASH=1 \
                                 VERSION_PURE=#{version}",
-                    path: buildDirectoryPath)
+                    path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "PREFIX=/usr            \
+        runMakeCommand( arguments:  "PREFIX=/usr            \
                                 SHARED=1                \
                                 PRODUCTION=1            \
                                 ENABLE_BRAIN=1          \
@@ -29,8 +29,8 @@ class Target < ISM::Software
                                 USE_SYSTEM_ZLIB=1       \
                                 USE_SYSTEM_XXHASH=1     \
                                 VERSION_PURE=#{version} \
-                                DESTDIR=#{builtSoftwareDirectoryPath}/#{rootPath} install",
-                    path:       buildDirectoryPath)
+                                DESTDIR=#{stagedPath} install",
+                    path:       buildPath)
     end
 
 end

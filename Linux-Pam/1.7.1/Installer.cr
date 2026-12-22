@@ -18,46 +18,46 @@ class Target < ISM::Software
                                     -Dsconfigdir=/etc                       \
                                     -Dsystemdunitdir=no                     \
                                     ",
-                        path:       mainWorkDirectoryPath)
+                        path:       sourcePath)
     end
 
     def build
         super
 
-        runNinjaCommand(path: buildDirectoryPath)
+        runNinjaCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
         runNinjaCommand(arguments:      "install",
-                        path:           buildDirectoryPath,
-                        environment:    {"DESTDIR" => "#{builtSoftwareDirectoryPath}#{rootPath}"})
+                        path:           buildPath,
+                        environment:    {"DESTDIR" => "#{stagedPath}"})
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        createDirectory(path: "#{stagedPath}etc/pam.d")
 
-        if !softwareIsInstalled("@SecuritySoftwares-Main:Linux-Pam")
+        if !softwareIsInstalled(softwareName: "@SecuritySoftwares-Main:Linux-Pam")
             systemAccountData = <<-CODE
             account   required    pam_unix.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-account",systemAccountData)
+            writeFile(path: "#{stagedPath}etc/pam.d/system-account",data: systemAccountData)
 
             systemAuthData = <<-CODE
             auth      required    pam_unix.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-auth",systemAuthData)
+            writeFile(path: "#{stagedPath}etc/pam.d/system-auth",data: systemAuthData)
 
             systemSessionData = <<-CODE
             session   required    pam_unix.so
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-session",systemSessionData)
+            writeFile(path: "#{stagedPath}etc/pam.d/system-session",data: systemSessionData)
 
             systemPasswordData = <<-CODE
             password  required    pam_unix.so       sha512 shadow try_first_pass
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/system-password",systemPasswordData)
+            writeFile(path: "#{stagedPath}etc/pam.d/system-password",data: systemPasswordData)
 
-            if option("Libpwquality")
+            if option(name: "Libpwquality")
 
                 otherData = <<-CODE
                 auth        required        pam_warn.so
@@ -69,7 +69,7 @@ class Target < ISM::Software
                 session     required        pam_warn.so
                 session     required        pam_deny.so
                 CODE
-                fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/other",otherData)
+                writeFile(path: "#{stagedPath}etc/pam.d/other",data: otherData)
 
             end
         end

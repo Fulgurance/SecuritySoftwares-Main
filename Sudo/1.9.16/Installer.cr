@@ -3,34 +3,34 @@ class Target < ISM::Software
     def configure
         super
 
-        configureSource(arguments:  "--prefix=/usr                                          \
+        runConfigureCommand(arguments:  "--prefix=/usr                                          \
                                     --libexecdir=/usr/lib                                   \
                                     --with-secure-path                                      \
                                     --with-all-insults                                      \
                                     --with-env-editor                                       \
-                                    #{option("Linux-Pam") ? "--with-pam" : "--without-pam"} \
+                                    #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"} \
                                     --docdir=/usr/share/doc/#{versionName}                  \
                                     --with-passprompt=\"Password for %p: \"",
-                        path:       buildDirectoryPath)
+                        path:       buildPath)
     end
 
     def build
         super
 
-        makeSource(path: buildDirectoryPath)
+        runMakeCommand(path: buildPath)
     end
     
     def prepareInstallation
         super
 
-        makeSource( arguments:  "DESTDIR=#{builtSoftwareDirectoryPath}#{rootPath}  \
+        runMakeCommand( arguments:  "DESTDIR=#{stagedPath}  \
                                 install_uid=#{securityId}                                         \
                                 install_gid=#{securityId}                                         \
                                 install",
-                    path:       buildDirectoryPath)
+                    path:       buildPath)
 
-        if option("Linux-Pam")
-            makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d")
+        if option(name: "Linux-Pam")
+            createDirectory(path: "#{stagedPath}etc/pam.d")
 
             sudoData = <<-CODE
             auth      include     system-auth
@@ -38,37 +38,32 @@ class Target < ISM::Software
             session   required    pam_env.so
             session   include     system-session
             CODE
-            fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/pam.d/sudo",sudoData)
+            writeFile(path: "#{stagedPath}etc/pam.d/sudo",data: sudoData)
         end
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d")
+        createDirectory(path: "#{stagedPath}etc/sudoers.d")
 
         jdkData = <<-CODE
         Defaults env_keep += JAVA_HOME
         Defaults env_keep += CLASSPATH
         Defaults env_keep += _JAVA_OPTIONS
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/jdk",jdkData)
+        writeFile(path: "#{stagedPath}etc/sudoers.d/jdk",data: jdkData)
 
-        makeDirectory("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d")
+        createDirectory(path: "#{stagedPath}etc/sudoers.d")
 
         kdeData = <<-CODE
         Defaults env_keep += KF5_PREFIX
         Defaults env_keep += KF6_PREFIX
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/kde",kdeData)
+        writeFile(path: "#{stagedPath}etc/sudoers.d/kde",data: kdeData)
 
         sudoConfigData = <<-CODE
         Defaults secure_path="/usr/sbin:/usr/bin"
         Defaults timestamp_timeout=0,pwfeedback
         %wheel ALL=(ALL) ALL
         CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/00-sudo",sudoConfigData)
-
-        ismConfigData = <<-CODE
-        ism ALL=(ALL) NOPASSWD: ALL
-        CODE
-        fileWriteData("#{builtSoftwareDirectoryPath}#{rootPath}etc/sudoers.d/ism",ismConfigData)
+        writeFile(path: "#{stagedPath}etc/sudoers.d/00-sudo",data: sudoConfigData)
     end
 
 end

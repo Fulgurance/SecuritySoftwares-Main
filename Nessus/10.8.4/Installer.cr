@@ -1,8 +1,8 @@
 class Target < ISM::PackagedSoftware
 
     def prepareInstallation
-        if option("Openrc")
-            prepareOpenrcServiceInstallation(   path:   "#{workDirectoryPath}/Nessusd-Init.d",
+        if option(name: "Openrc")
+            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Nessusd-Init.d",
                                                 name:   "nessusd")
         end
 
@@ -13,8 +13,8 @@ class Target < ISM::PackagedSoftware
         super
 
         if autoDeployServices
-            if option("Openrc")
-                runRcUpdateCommand("add nessusd default")
+            if option(name: "Openrc")
+                runRcUpdateCommand(arguments: "add nessusd default")
             end
         end
     end
