@@ -9,7 +9,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/gentoo/pax-utils
 DEPENDENCIES
-    @BaseLibraries-Main:Pyelftools>=0.31.0
+    @PythonLibraries-Main:Pyelftools>=0.31.0
 OPTIONS
     name: Libcap
     description: Enable licap support

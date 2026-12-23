@@ -49,6 +49,7 @@ class Target < ISM::Software
 
             systemSessionData = <<-CODE
             session   required    pam_unix.so
+            session   optional    pam_elogind.so
             CODE
             writeFile(path: "#{stagedPath}etc/pam.d/system-session",data: systemSessionData)
 

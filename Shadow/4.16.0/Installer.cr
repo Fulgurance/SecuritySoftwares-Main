@@ -259,27 +259,6 @@ class Target < ISM::Software
 
         runPwconvCommand
         runGrpconvCommand
-
-        if option(name: "Linux-Pam")
-            if pathExists?(path: "/etc/login.access", type: :target)
-                moveFile(   path: "#{rootPath}etc/login.access",
-                            newPath: "#{rootPath}etc/login.access.NOUSE")
-            end
-            if pathExists?(path: "/etc/limits", type: :target)
-                moveFile(   path: "#{rootPath}etc/limits",
-                            newPath: "#{rootPath}etc/limits.NOUSE")
-            end
-        else
-            if pathExists?(path: "/etc/login.access.NOUSE", type: :target)
-                moveFile(   path: "#{rootPath}etc/login.access.NOUSE",
-                            newPath: "#{rootPath}etc/login.access")
-            end
-            if pathExists?(path: "/etc/limits.NOUSE", type: :target)
-                moveFile(   path: "#{rootPath}etc/limits.NOUSE",
-                            newPath: "#{rootPath}etc/limits")
-            end
-        end
-
     end
 
 end

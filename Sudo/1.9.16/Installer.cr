@@ -43,15 +43,6 @@ class Target < ISM::Software
 
         createDirectory(path: "#{stagedPath}etc/sudoers.d")
 
-        jdkData = <<-CODE
-        Defaults env_keep += JAVA_HOME
-        Defaults env_keep += CLASSPATH
-        Defaults env_keep += _JAVA_OPTIONS
-        CODE
-        writeFile(path: "#{stagedPath}etc/sudoers.d/jdk",data: jdkData)
-
-        createDirectory(path: "#{stagedPath}etc/sudoers.d")
-
         kdeData = <<-CODE
         Defaults env_keep += KF5_PREFIX
         Defaults env_keep += KF6_PREFIX
