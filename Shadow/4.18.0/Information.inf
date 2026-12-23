@@ -27,3 +27,13 @@ OPTIONS
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 LOGINDENIALPROGRAMS
     /usr/sbin/nologin
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --sysconfdir=/etc --without-libbsd --with-{b,yes}crypt --disable-static {{--with-libcrack|--without-libcrack}} {{--with-libpam|--without-libpam}}
+    phases: Configure

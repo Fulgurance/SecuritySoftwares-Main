@@ -41,3 +41,13 @@ OPTIONS
     description: Enable qt support
     dependencies:
         @BaseLibraries-Main:Qt>=5.0.0
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --enable-inside-emacs={{yes|no}} --enable-pinentry-qt={{yes|no}} --enable-pinentry-gtk2={{yes|no}} --enable-pinentry-tty
+    phases: Configure

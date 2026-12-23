@@ -3,10 +3,11 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr  \
-                                    --disable-asciidoc  \
-                                    --disable-ssh-token",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr  \
+                                 --disable-asciidoc  \
+                                 --disable-ssh-token",
+                     path: buildPath)
     end
 
     def build

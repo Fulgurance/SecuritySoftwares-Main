@@ -3,15 +3,16 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                                          \
-                                    --libexecdir=/usr/lib                                   \
-                                    --with-secure-path                                      \
-                                    --with-all-insults                                      \
-                                    --with-env-editor                                       \
-                                    #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"} \
-                                    --docdir=/usr/share/doc/#{versionName}                  \
-                                    --with-passprompt=\"Password for %p: \"",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                                          \
+                                 --libexecdir=/usr/lib                                   \
+                                 --with-secure-path                                      \
+                                 --with-all-insults                                      \
+                                 --with-env-editor                                       \
+                                 #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"} \
+                                 --docdir=/usr/share/doc/#{versionName}                  \
+                                 --with-passprompt=\"Password for %p: \"",
+                     path: buildPath)
     end
 
     def build

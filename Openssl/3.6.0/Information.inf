@@ -26,3 +26,7 @@ ALLOWEDLOCALTOOLS
     location: Source
     path: config
     phases: Configure
+ALLOWEDARGUMENTS
+    tool: Config
+    sequence: --prefix=/usr --openssldir=/etc/ssl --libdir=lib shared zlib-dynamic
+    phases: Configure

@@ -48,3 +48,13 @@ OPTIONS
     description: Enable symmetric key cipher support
     kernelDependencies:
         CONFIG_CRYPTO_USER_API_SKCIPHER
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --disable-asciidoc --disable-ssh-token
+    phases: Configure

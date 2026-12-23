@@ -10,3 +10,13 @@ WEBSITE
     https://github.com/openwall/john
 DEPENDENCIES
     @NetworkingLibraries-Main:Libpcap>=1.10.5
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: src/configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --with-systemwide --disable-native-tests --enable-openmp --disable-mpi --disable-opencl --enable-pkg-config --enable-pcap
+    phases: Configure

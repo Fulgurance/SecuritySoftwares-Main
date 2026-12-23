@@ -9,11 +9,12 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --localstatedir=/var    \
-                                    --sysconfdir=/etc       \
-                                    --docdir=/usr/share/doc/gnupg-2.4.3",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --localstatedir=/var    \
+                                 --sysconfdir=/etc       \
+                                 --docdir=/usr/share/doc/gnupg-2.4.3",
+                     path: buildPath)
     end
 
     def build

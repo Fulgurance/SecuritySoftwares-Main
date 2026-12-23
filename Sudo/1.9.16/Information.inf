@@ -16,3 +16,13 @@ OPTIONS
     active: true
     dependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+ALLOWEDLOCALTOOLS
+    name: Configure
+    type: Script
+    location: Source
+    path: configure
+    phases: Configure
+ALLOWEDARGUMENTS
+    tool: Configure
+    sequence: --prefix=/usr --libexecdir=/usr/lib --with-secure-path --with-all-insults --with-env-editor {{--with-pam|--without-pam}} --docdir=/usr/share/doc/${versionName} --with-passprompt="Password for %p: "
+    phases: Configure

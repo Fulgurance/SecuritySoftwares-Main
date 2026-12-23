@@ -44,13 +44,14 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--sysconfdir=/etc                                                  \
-                                    --without-libbsd                                                    \
-                                    --with-{b,yes}crypt                                                 \
-                                    --disable-static                                                    \
-                                    #{option(name: "Cracklib") ? "--with-libcrack" : "--without-libcrack"}    \
-                                    #{option(name: "Linux-Pam") ? "--with-libpam" : "--without-libpam"}",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--sysconfdir=/etc                                                  \
+                                 --without-libbsd                                                    \
+                                 --with-{b,yes}crypt                                                 \
+                                 --disable-static                                                    \
+                                 #{option(name: "Cracklib") ? "--with-libcrack" : "--without-libcrack"}    \
+                                 #{option(name: "Linux-Pam") ? "--with-libpam" : "--without-libpam"}",
+                     path: buildPath)
     end
 
     def build

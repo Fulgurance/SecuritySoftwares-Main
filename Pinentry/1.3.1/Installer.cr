@@ -9,12 +9,13 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr                                          \
-                                    --enable-inside-emacs=#{option(name: "Emacs") ? "yes" : "no"} \
-                                    --enable-pinentry-qt=#{option(name: "Qt") ? "yes" : "no"}     \
-                                    --enable-pinentry-gtk2=#{option(name: "Gtk") ? "yes" : "no"} \
-                                    --enable-pinentry-tty",
-                        path:       buildPath)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr                                          \
+                                 --enable-inside-emacs=#{option(name: "Emacs") ? "yes" : "no"} \
+                                 --enable-pinentry-qt=#{option(name: "Qt") ? "yes" : "no"}     \
+                                 --enable-pinentry-gtk2=#{option(name: "Gtk") ? "yes" : "no"} \
+                                 --enable-pinentry-tty",
+                     path: buildPath)
     end
 
     def build

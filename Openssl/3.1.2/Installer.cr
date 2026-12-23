@@ -4,12 +4,12 @@ class Target < ISM::Software
         super
 
         runLocalTool(name: "Config",
-                arguments:  "--prefix=/usr          \
-                            --openssldir=/etc/ssl   \
-                            --libdir=lib            \
+                     arguments: "--prefix=/usr          \
+                                 --openssldir=/etc/ssl   \
+                                 --libdir=lib            \
                             shared                  \
                             zlib-dynamic",
-                path:       buildPath)
+                     path: buildPath)
     end
     
     def build

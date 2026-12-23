@@ -12,16 +12,16 @@ class Target < ISM::Software
     def configure
         super
 
-        runConfigureCommand(arguments:  "--prefix=/usr          \
-                                    --with-systemwide       \
-                                    --disable-native-tests  \
-                                    --enable-openmp         \
-                                    --disable-mpi            \
-                                    --disable-opencl         \
-                                    --enable-pkg-config     \
-                                    --enable-pcap",
-                        path:       buildPath,
-                        relatedToMainBuild: false)
+        runLocalTool(name: "Configure",
+                     arguments: "--prefix=/usr          \
+                                 --with-systemwide       \
+                                 --disable-native-tests  \
+                                 --enable-openmp         \
+                                 --disable-mpi            \
+                                 --disable-opencl         \
+                                 --enable-pkg-config     \
+                                 --enable-pcap",
+                     path: buildPath)
     end
 
     def build
