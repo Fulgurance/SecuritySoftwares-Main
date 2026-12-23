@@ -9,6 +9,7 @@ DESCRIPTION
 WEBSITE
     https://github.com/polkit-org/polkit
 DEPENDENCIES
+    @ProgrammingTools-Main:Meson>=1.6.0
     @BaseLibraries-Main:Glib>=2.76.4
     @BaseLibraries-Main:Duktape>=2.7.0
     @SystemUsers-Main:Polkitd>=0.1.0
