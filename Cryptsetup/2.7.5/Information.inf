@@ -11,7 +11,7 @@ WEBSITE
 DEPENDENCIES
     @BaseLibraries-Main:Json-C>=0.17.0
     @FileSystems-Main:Lvm2>=2.3.22
-    @BaseLibraries-Main:Popt>=1.19.0
+    @BaseLibraries-Main:Popt>=1.19
 KERNELDEPENDENCIES
     CONFIG_NET
     CONFIG_CRYPTO
