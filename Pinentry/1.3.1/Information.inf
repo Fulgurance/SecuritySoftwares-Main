@@ -30,7 +30,7 @@ OPTIONS
     name: Kwayland
     description: Enable kwayland support
     dependencies:
-        @KdeSoftwares-Main:Kwayland>=5.0.0 ~ <6.0.0
+        @KdeBase-Main:Kwayland>=5.0.0 ~ <6.0.0
 
     name: Libsecret
     description: Enable libsecret support

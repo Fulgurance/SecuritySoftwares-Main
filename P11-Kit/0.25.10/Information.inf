@@ -31,4 +31,4 @@ OPTIONS
     name: Nss
     description: Enable nss support
     dependencies:
-        @SecuritySoftwares-Main:Nss>=3.92.0
+        @SecurityLibraries-Main:Nss>=3.92.0
