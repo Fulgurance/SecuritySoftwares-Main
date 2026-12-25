@@ -15,7 +15,7 @@ class Target < ISM::Software
 
         runMakeCommand(path: buildPath)
     end
-    
+
     def prepareInstallation
         super
 
@@ -42,16 +42,6 @@ class Target < ISM::Software
             CODE
             writeFile(path: "#{stagedPath}etc/conf.d/dmcrypt",data: dmcryptData)
 
-            prepareOpenrcServiceInstallation(   path:   "#{workPath}/Dmcrypt-Init.d",
-                                                name:   "dmcrypt")
-        end
-    end
-
-    def deploy
-        if autoDeployServices
-            if option(name: "Openrc")
-                runRcUpdateCommand(arguments: "add dmcrypt boot")
-            end
         end
     end
 

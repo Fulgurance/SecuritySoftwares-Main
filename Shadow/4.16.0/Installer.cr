@@ -255,11 +255,4 @@ class Target < ISM::Software
         end
     end
 
-    def deploy
-        super
-
-        runPwconvCommand
-        runGrpconvCommand
-    end
-
 end
