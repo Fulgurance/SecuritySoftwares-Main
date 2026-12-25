@@ -65,3 +65,5 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Dmcrypt-Init.d
+CAPABILITIES
+    name: Storage.Encryption.Luks2
