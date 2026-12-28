@@ -10,14 +10,21 @@ WEBSITE
     https://www.gnupg.org/related_software/pinentry/index.html
 DEPENDENCIES
     @SecurityLibraries-Main:Libassuan>=2.5.6
+
     @SecurityLibraries-Main:Libgpg-Error>=1.47
 BUILDDEPENDENCIES
     @SecurityLibraries-Main:Libassuan>=2.5.6
+
     @SecurityLibraries-Main:Libgpg-Error>=1.47
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Emacs

@@ -12,12 +12,19 @@ DEPENDENCIES
     @NetworkingLibraries-Main:Libpcap>=1.10.5
 BUILDDEPENDENCIES
     @NetworkingLibraries-Main:Libpcap>=1.10.5
+
     @ProgrammingTools-Main:Autoconf
+
     @ProgrammingTools-Main:Automake
+
     @Shells-Main:Bash
+
     @ProgrammingTools-Main:Binutils
+
     @Utilities-Main:Coreutils
+
     @ProgrammingTools-Main:Gcc
+
     @ProgrammingTools-Main:Make
 ALLOWEDLOCALTOOLS
     name: Configure
