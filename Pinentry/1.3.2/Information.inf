@@ -11,35 +11,55 @@ WEBSITE
 DEPENDENCIES
     @SecurityLibraries-Main:Libassuan>=2.5.6
     @SecurityLibraries-Main:Libgpg-Error>=1.47
+BUILDDEPENDENCIES
+    @SecurityLibraries-Main:Libassuan>=2.5.6
+    @SecurityLibraries-Main:Libgpg-Error>=1.47
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Emacs
     description: Enable emacs support
     dependencies:
+        @TextEditors-Main:Emacs>=29.1.0
+    buildDependencies:
         @TextEditors-Main:Emacs>=29.1.0
 
     name: Fltk
     description: Enable fltk support
     dependencies:
         @GraphicsLibraries-Main:Fltk>=1.3.8
+    buildDependencies:
+        @GraphicsLibraries-Main:Fltk>=1.3.8
 
     name: Gtk
     description: Enable gtk+ support
     dependencies:
+        @GraphicsLibraries-Main:Gtk<3.0.0
+    buildDependencies:
         @GraphicsLibraries-Main:Gtk<3.0.0
 
     name: Kwayland
     description: Enable kwayland support
     dependencies:
         @KdeBase-Main:Kwayland>=5.0.0 ~ <6.0.0
+    buildDependencies:
+        @KdeBase-Main:Kwayland>=5.0.0 ~ <6.0.0
 
     name: Libsecret
     description: Enable libsecret support
     dependencies:
         @SecurityLibraries-Main:Libsecret>=0.21.0
+    buildDependencies:
+        @SecurityLibraries-Main:Libsecret>=0.21.0
 
     name: Qt
     description: Enable qt support
     dependencies:
+        @BaseLibraries-Main:Qt>=5.0.0
+    buildDependencies:
         @BaseLibraries-Main:Qt>=5.0.0
 ALLOWEDLOCALTOOLS
     name: Configure

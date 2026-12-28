@@ -10,3 +10,10 @@ WEBSITE
     https://git.kernel.org/pub/scm/linux/kernel/git/dhowells/keyutils.git
 DEPENDENCIES
     @NetworkingSoftwares-Main:Mit-Krb5>=1.21.2
+BUILDDEPENDENCIES
+    @NetworkingSoftwares-Main:Mit-Krb5>=1.21.2
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make

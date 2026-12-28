@@ -15,15 +15,30 @@ DEPENDENCIES
     @BaseLibraries-Main:Libcap>=2.69.0
     @BaseLibraries-Main:Libtool>=2.4.7
     @SecurityLibraries-Main:Libxcrypt>=4.4.36
+BUILDDEPENDENCIES
+    @SecuritySoftwares-Main:Acl>=2.3.1
+    @Utilities-Main:Attr>=2.5.1
+    @BaseLibraries-Main:Libcap>=2.69.0
+    @BaseLibraries-Main:Libtool>=2.4.7
+    @SecurityLibraries-Main:Libxcrypt>=4.4.36
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: Cracklib
     description: Enable cracklib support to enforce passwords
     dependencies:
         @SecurityLibraries-Main:Cracklib>=2.9.11
+    buildDependencies:
+        @SecurityLibraries-Main:Cracklib>=2.9.11
 
     name: Linux-Pam
     description: Enable linux-pam support
     dependencies:
+        @SecuritySoftwares-Main:Linux-Pam>=1.5.3
+    buildDependencies:
         @SecuritySoftwares-Main:Linux-Pam>=1.5.3
 LOGINDENIALPROGRAMS
     /usr/sbin/nologin

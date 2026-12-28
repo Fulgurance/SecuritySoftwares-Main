@@ -10,6 +10,13 @@ WEBSITE
     https://www.openssl.org/
 DEPENDENCIES
     @BaseLibraries-Main:Zlib>=1.2.13
+BUILDDEPENDENCIES
+    @BaseLibraries-Main:Zlib>=1.2.13
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support

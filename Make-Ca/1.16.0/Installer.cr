@@ -4,7 +4,7 @@ class Target < ISM::Software
         super
 
         stage = stagedPath
-        additions = "#{workPath}/Make-Ca-#{version}-Additions"
+        additions = "#{workspacePath}/Make-Ca-#{version}-Additions"
 
         runMakeCommand( arguments:  "DESTDIR=#{stage} install",
                     path:       buildPath)

@@ -10,6 +10,13 @@ WEBSITE
     https://savannah.nongnu.org/projects/acl
 DEPENDENCIES
     @Utilities-Main:Attr>=2.5.2
+BUILDDEPENDENCIES
+    @Utilities-Main:Attr>=2.5.2
+    @Shells-Main:Bash
+    @ProgrammingTools-Main:Binutils
+    @Utilities-Main:Coreutils
+    @ProgrammingTools-Main:Gcc
+    @ProgrammingTools-Main:Make
 OPTIONS
     name: 32Bits
     description: Enable 32 bits support
