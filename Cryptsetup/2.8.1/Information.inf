@@ -10,35 +10,22 @@ WEBSITE
     https://gitlab.com/cryptsetup/cryptsetup/
 DEPENDENCIES
     @BaseLibraries-Main:Json-C>=0.17.0
-
     @FileSystems-Main:Lvm2>=2.3.22
-
     @BaseLibraries-Main:Popt>=1.19
 BUILDDEPENDENCIES
     @BaseLibraries-Main:Json-C>=0.17.0
-
     @FileSystems-Main:Lvm2>=2.3.22
-
     @BaseLibraries-Main:Popt>=1.19
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 KERNELDEPENDENCIES
     CONFIG_NET
-
     CONFIG_CRYPTO
-
     CONFIG_MD
-
     CONFIG_BLK_DEV_DM
-
     CONFIG_DM_CRYPT
 OPTIONS
     name: Openrc
@@ -93,3 +80,8 @@ SERVICES
         Openrc: Work/Dmcrypt-Init.d
 CAPABILITIES
     name: Storage.Encryption.Luks2
+ADDITIONALSOURCES
+    file: Dmcrypt-Init.d
+    option: Openrc
+PROVIDES
+    name: VerityDeviceManagement

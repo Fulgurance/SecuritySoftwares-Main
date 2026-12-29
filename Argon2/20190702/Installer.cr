@@ -4,14 +4,14 @@ class Target < ISM::Software
         super
 
         runMakeCommand( arguments:  "PREFIX=/usr",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "DESTDIR=#{stagedPath} install PREFIX=/usr",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

@@ -12,13 +12,13 @@ class Target < ISM::Software
                                  #{option(name: "Linux-Pam") ? "--with-pam" : "--without-pam"} \
                                  --docdir=/usr/share/doc/#{versionName}                  \
                                  --with-passprompt=\"Password for %p: \"",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -28,7 +28,7 @@ class Target < ISM::Software
                                 install_uid=#{securityId}                                         \
                                 install_gid=#{securityId}                                         \
                                 install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         if option(name: "Linux-Pam")
             createDirectory(path: "#{stagedPath}etc/pam.d")

@@ -1,10 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        super
-    end
-
     def configure
         super
 
@@ -13,7 +8,7 @@ class Target < ISM::Software
                                     -DWITH_XC_DOCS=OFF              \
                                     -DWITH_GUI_TESTS=OFF            \
                                     -DWITH_TESTS=OFF                \
-                                    ..",
+                                    #{sourcePath}",
                         path:       buildPath)
     end
 

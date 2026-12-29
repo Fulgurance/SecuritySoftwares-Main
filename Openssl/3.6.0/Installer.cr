@@ -9,24 +9,24 @@ class Target < ISM::Software
                                  --libdir=lib            \
                             shared                  \
                             zlib-dynamic",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
     
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
     
     def prepareInstallation
         super
 
-        replaceFileText(path:       "#{buildPath}/Makefile",
+        replaceFileText(path:       "#{inSourceBuildPath}/Makefile",
                         text:       "INSTALL_LIBS=libcrypto.a libssl.a",
                         newText:    "INSTALL_LIBS=")
 
         runMakeCommand( arguments:  "MANSUFFIX=ssl DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

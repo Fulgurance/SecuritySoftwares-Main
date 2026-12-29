@@ -1,8 +1,6 @@
 class Target < ISM::Software
     
     def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "p11-build"
         super
 
         data = <<-CODE
@@ -18,7 +16,7 @@ class Target < ISM::Software
 
         runMesonCommand(arguments:  "setup --wrap-mode=nofallback                                  \
                                     --reconfigure                           \
-                                    #{@buildDirectoryNames["MainBuild"]}    \
+                                    #{buildPath}    \
                                     --prefix=/usr                           \
                                     --buildtype=release                     \
                                     -Dtrust_paths=/etc/pki/anchors",

@@ -1,12 +1,10 @@
 class Target < ISM::Software
 
     def prepare
-        @buildDirectory = true
-        @buildDirectoryNames["MainBuild"] = "src"
         super
 
         runAutoreconfCommand(   arguments: "-fiv",
-                                path: buildPath)
+                                path: sourcePath)
     end
 
     def configure
@@ -21,13 +19,13 @@ class Target < ISM::Software
                                  --disable-opencl         \
                                  --enable-pkg-config     \
                                  --enable-pcap",
-                     path: buildPath)
+                     path: "#{inSourceBuildPath}/src")
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: "#{inSourceBuildPath}/src")
     end
     
     def prepareInstallation
@@ -37,18 +35,18 @@ class Target < ISM::Software
         createDirectory(path: "#{stagingPath}/usr/share/john/")
         createDirectory(path: "#{stagingPath}/usr/bin/")
 
-        moveFile(path: "#{sourcePath}/run/*.conf",newPath: "#{stagingPath}/etc/john/")
-        moveFile(path: "#{sourcePath}/run/*.chr",newPath: "#{stagingPath}/etc/john/")
-        moveFile(path: "#{sourcePath}/run/password.lst",newPath: "#{stagingPath}/etc/john/")
-        moveFile(path: "#{sourcePath}/run/rules",newPath: "#{stagingPath}/etc/john/")
-        moveFile(path: "#{sourcePath}/run/ztex",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/*.conf",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/*.chr",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/password.lst",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/rules",newPath: "#{stagingPath}/etc/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/ztex",newPath: "#{stagingPath}/etc/john/")
 
-        moveFile(path: "#{sourcePath}/run/lib",newPath: "#{stagingPath}/usr/share/john/")
-        moveFile(path: "#{sourcePath}/run/*.pl",newPath: "#{stagingPath}/usr/share/john/")
-        moveFile(path: "#{sourcePath}/run/*.py",newPath: "#{stagingPath}/usr/share/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/lib",newPath: "#{stagingPath}/usr/share/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/*.pl",newPath: "#{stagingPath}/usr/share/john/")
+        moveFile(path: "#{inSourceBuildPath}/run/*.py",newPath: "#{stagingPath}/usr/share/john/")
 
-        moveFile(path: "#{sourcePath}/run/john",newPath: "#{stagingPath}/usr/bin/john")
-        moveFile(path: "#{sourcePath}/run/mailer",newPath: "#{stagingPath}/usr/bin/john-mailer")
+        moveFile(path: "#{inSourceBuildPath}/run/john",newPath: "#{stagingPath}/usr/bin/john")
+        moveFile(path: "#{inSourceBuildPath}/run/mailer",newPath: "#{stagingPath}/usr/bin/john-mailer")
 
         dirContent(path: "#{stagingPath}/usr/share/john").each do |file|
             fileName = file.lchop(file[0..file.rindex("/")])

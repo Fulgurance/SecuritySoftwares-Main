@@ -12,15 +12,10 @@ DEPENDENCIES
     @SecuritySoftwares-Main:P11-Kit>=0.25.0
 BUILDDEPENDENCIES
     @SecuritySoftwares-Main:P11-Kit>=0.25.0
-
     @Shells-Main:Bash
-
     @ProgrammingTools-Main:Binutils
-
     @Utilities-Main:Coreutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Make
 OPTIONS
     name: Nss
@@ -29,3 +24,6 @@ OPTIONS
         @SecurityLibraries-Main:Nss>=3.92.0
     buildDependencies:
         @SecurityLibraries-Main:Nss>=3.92.0
+ADDITIONALSOURCES
+    file: Make-Ca-1.16.1-Additions.tar.xz
+    extract: true

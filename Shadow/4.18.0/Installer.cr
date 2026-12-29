@@ -3,38 +3,38 @@ class Target < ISM::Software
     def prepare
         super
 
-        replaceFileText(path:       "#{buildPath}/src/Makefile.in",
+        replaceFileText(path:       "#{sourcePath}/src/Makefile.in",
                         text:       "groups$(EXEEXT) ",
                         newText:    "")
 
-        replaceTextInFiles(path:       "#{buildPath}/man",
+        replaceTextInFiles(path:       "#{sourcePath}/man",
                                             filename:   "Makefile.in",
                                             text:       "groups.1 ",
                                             newText:    " ")
 
-        replaceTextInFiles(path:       "#{buildPath}/man",
+        replaceTextInFiles(path:       "#{sourcePath}/man",
                                             filename:   "Makefile.in",
                                             text:       "getspnam.3 ",
                                             newText:    " ")
 
-        replaceTextInFiles(path:       "#{buildPath}/man",
+        replaceTextInFiles(path:       "#{sourcePath}/man",
                                             filename:   "Makefile.in",
                                             text:       "passwd.5 ",
                                             newText:    " ")
 
-        replaceFileText(path:       "#{buildPath}/etc/login.defs",
+        replaceFileText(path:       "#{sourcePath}/etc/login.defs",
                         text:       "/var/spool/mail",
                         newText:    "/var/mail")
 
-        replaceFileText(path:       "#{buildPath}/etc/login.defs",
+        replaceFileText(path:       "#{sourcePath}/etc/login.defs",
                         text:       "PATH=/sbin:/bin:/usr/sbin:/usr/bin",
                         newText:    "PATH=/usr/sbin:/usr/bin")
 
-        replaceFileText(path:       "#{buildPath}/etc/login.defs",
+        replaceFileText(path:       "#{sourcePath}/etc/login.defs",
                         text:       "PATH=/bin:/usr/sbin",
                         newText:    "PATH=/usr/bin")
 
-        replaceFileText(path:       "#{buildPath}/etc/login.defs",
+        replaceFileText(path:       "#{sourcePath}/etc/login.defs",
                         text:       "#ENCRYPT_METHOD DES",
                         newText:    "ENCRYPT_METHOD SHA512")
 
@@ -51,23 +51,23 @@ class Target < ISM::Software
                                  --disable-static                                                    \
                                  #{option(name: "Cracklib") ? "--with-libcrack" : "--without-libcrack"}    \
                                  #{option(name: "Linux-Pam") ? "--with-libpam" : "--without-libpam"}",
-                     path: buildPath)
+                     path: inSourceBuildPath)
     end
 
     def build
         super
 
-        runMakeCommand(path: buildPath)
+        runMakeCommand(path: inSourceBuildPath)
     end
 
     def prepareInstallation
         super
 
         runMakeCommand( arguments:  "exec_prefix=/usr pamddir= DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         runMakeCommand( arguments:  "-C man DESTDIR=#{stagedPath} install-man",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stagedPath}/etc/default")
         createDirectory(path: "#{stagedPath}/etc/pam.d")

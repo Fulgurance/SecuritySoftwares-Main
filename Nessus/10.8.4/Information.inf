@@ -22,3 +22,6 @@ SERVICES
     option: Openrc
     definitions:
         Openrc: Work/Nessusd-Init.d
+ADDITIONALSOURCES
+    file: Nessusd-Init.d
+    option: Openrc

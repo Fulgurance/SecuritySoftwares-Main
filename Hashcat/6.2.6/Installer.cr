@@ -13,7 +13,7 @@ class Target < ISM::Software
                                 USE_SYSTEM_ZLIB=1   \
                                 USE_SYSTEM_XXHASH=1 \
                                 VERSION_PURE=#{version}",
-                    path: buildPath)
+                    path: inSourceBuildPath)
     end
     
     def prepareInstallation
@@ -30,7 +30,7 @@ class Target < ISM::Software
                                 USE_SYSTEM_XXHASH=1     \
                                 VERSION_PURE=#{version} \
                                 DESTDIR=#{stagedPath} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
     end
 
 end

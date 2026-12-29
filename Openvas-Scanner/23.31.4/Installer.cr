@@ -1,10 +1,5 @@
 class Target < ISM::Software
 
-    def prepare
-        @buildDirectory = true
-        super
-    end
-
     def configure
         super
 
@@ -19,7 +14,7 @@ class Target < ISM::Software
                                     -DOPENVAS_RUN_DIR=/run/ospd                                 \
                                     -DOPENVAS_NVT_DIR=/var/lib/openvas/plugins                  \
                                     -DBUILD_WITH_NETSNMP=True                                   \
-                                    ..",
+                                    #{sourcePath}",
                         path:       buildPath)
     end
 

@@ -12,13 +12,9 @@ DEPENDENCIES
     @PythonLibraries-Main:Pyelftools>=0.31
 BUILDDEPENDENCIES
     @ProgrammingTools-Main:Meson>=1.6.0
-
     @PythonLibraries-Main:Pyelftools>=0.31
-
     @ProgrammingTools-Main:Binutils
-
     @ProgrammingTools-Main:Gcc
-
     @ProgrammingTools-Main:Ninja
 OPTIONS
     name: Libcap

@@ -4,10 +4,10 @@ class Target < ISM::Software
         super
 
         stage = stagedPath
-        additions = "#{workspacePath}/Make-Ca-#{version}-Additions"
+        additions = additionalSource(file: "Make-Ca-1.16.0-Additions.tar.xz")
 
         runMakeCommand( arguments:  "DESTDIR=#{stage} install",
-                    path:       buildPath)
+                    path:       inSourceBuildPath)
 
         createDirectory(path: "#{stage}/etc/ssl/local")
 
