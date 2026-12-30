@@ -5,7 +5,7 @@ VERSION
 ARCHITECTURES
     x86_64
 DESCRIPTION
-    Displays and changes file access control lists beyond standard Unix permission bits.
+    Provides libacl for file and directory access control lists and setfacl for command-line updates.
 WEBSITE
     https://savannah.nongnu.org/projects/acl
 DEPENDENCIES
