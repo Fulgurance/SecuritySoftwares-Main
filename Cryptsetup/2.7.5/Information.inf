@@ -85,3 +85,5 @@ ADDITIONALSOURCES
     option: Openrc
 PROVIDES
     name: VerityDeviceManagement
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

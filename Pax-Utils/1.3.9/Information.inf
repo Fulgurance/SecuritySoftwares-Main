@@ -30,3 +30,5 @@ OPTIONS
         @BaseLibraries-Main:Libseccomp>=2.5.4
     buildDependencies:
         @BaseLibraries-Main:Libseccomp>=2.5.4
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

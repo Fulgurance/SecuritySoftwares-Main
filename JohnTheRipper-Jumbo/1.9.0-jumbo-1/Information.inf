@@ -29,3 +29,5 @@ ALLOWEDARGUMENTS
     tool: Configure
     sequence: --prefix=/usr --with-systemwide --disable-native-tests --enable-openmp --disable-mpi --disable-opencl --enable-pkg-config --enable-pcap
     phases: Configure
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild

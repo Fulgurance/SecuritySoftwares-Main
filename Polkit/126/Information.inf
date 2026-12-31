@@ -51,3 +51,5 @@ OPTIONS
         @Utilities-Main:Elogind>=252.9.0
 ALLOWCODEPENDENCIES
     @Utilities-Main:Elogind
+BUILDREQUIREMENTS
+    allowedLinkers: Bfd, Lld, Mold, Wild
